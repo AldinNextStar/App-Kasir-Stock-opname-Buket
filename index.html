@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowRiyaaa Smart System - V8.2 Pro</title>
+    <style>
+        :root {
+            /* Light Theme Palette */
+            --bg-body: #f4f7fe;
+            --bg-main: #f4f7fe;
+            --card-bg: #ffffff;
+            --text-main: #2b3674;
+            --text-muted: #a3aed1;
+            --border-color: #e9edf7;
+            
+            --sidebar-bg: #4361ee;
+            --sidebar-text: #ffffff;
+            --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+
+            --primary: #4361ee; 
+            --primary-hover: #3451d1; 
+            --primary-light: #e0e5ff;
+            --success: #05cd99; 
+            --success-light: #d1fae5;
+            --danger: #ee5d50; 
+            --danger-light: #fee2e2;
+            --warning: #ffce20; 
+            --warning-light: #fef3c7;
+            --info: #3965ff; 
+            --info-light: #e0e5ff;
+
+            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --border-radius: 20px;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Palette */
+            --bg-body: #0f172a;
+            --bg-main: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #f8fafc;
+            --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+
+            --primary: #4361ee;
+            --primary-light: rgba(67, 97, 238, 0.2);
+            --success-light: rgba(5, 205, 153, 0.2);
+            --danger-light: rgba(238, 93, 80, 0.2);
+            --warning-light: rgba(255, 206, 32, 0.2);
+            --info-light: rgba(57, 101, 255, 0.2);
+
+            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        
+        body { 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            display: flex; 
+            justify-content: center; 
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .app-container { 
+            width: 100%; 
+            max-width: 1000px; 
+            background-color: transparent; 
+            min-height: 100vh; 
+            position: relative; 
+            padding-bottom: 90px; 
+            display: flex; 
+            flex-direction: column; 
+            overflow-x: hidden; 
+            transition: all 0.3s ease;
+        }
+
+        /* Tweak for Desktop Sidebar Layout */
+        @media(min-width: 768px) {
+            body { padding: 20px; }
+            .app-container { 
+                margin-left: 120px; 
+                max-width: calc(100% - 120px); 
+                padding-bottom: 0;
+            }
+        }
+
+        header { 
+            background-color: var(--card-bg); 
+            padding: 16px 24px; 
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm); 
+            position: sticky; 
+            top: 20px; 
+            z-index: 50; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 12px;
+            margin: 0 16px 24px 16px;
+            transition: all 0.3s ease;
+        }
+        @media(min-width: 768px) {
+            header { margin: 0 0 24px 0; top: 0; }
+        }
+
+        header h1 { color: var(--primary); font-size: 1.3rem; font-weight: 800; margin-right:auto;}
+        
+        .header-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end;}
+        .undo-redo-box { display: flex; gap: 4px; background: var(--bg-body); padding: 6px; border-radius: 12px; }
+        .btn-ur { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 4px 10px; font-weight: bold; cursor: pointer; color: var(--text-main); transition: all 0.2s;}
+        .btn-ur:hover { background: var(--border-color); }
+
+        .btn-small { padding: 8px 16px; font-size: 0.8rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; transition: all 0.2s; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
+        .btn-small:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-blue { background-color: var(--info-light); color: var(--info); }
+        .btn-green { background-color: var(--success); color: white; }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-secondary { background-color: var(--bg-body); color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-danger-light { background-color: var(--danger-light); color: var(--danger); }
+        .btn-warning { background-color: var(--warning-light); color: var(--warning); }
+
+        main { padding: 0 16px 16px 16px; flex: 1; }
+        @media(min-width: 768px) { main { padding: 0; } }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Grids & Cards */
+        .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .dash-card { background-color: var(--card-bg); padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: center; transition: all 0.3s ease; border: none; }
+        
+        /* Colored Stat Cards matching reference */
+        .dash-card.income { background-color: var(--primary); color: white; }
+        .dash-card.income p:first-child { color: rgba(255,255,255,0.8); }
+        
+        .dash-card.expense { background-color: var(--danger-light); color: var(--danger); }
+        [data-theme="dark"] .dash-card.expense { background-color: rgba(238, 93, 80, 0.15); color: #ff8a80; }
+        
+        .dash-card.profit { background-color: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+        
+        .dash-card.asset { background-color: #111c44; color: white; }
+        [data-theme="dark"] .dash-card.asset { background-color: #0f172a; border: 1px solid var(--border-color); }
+        .dash-card.asset p:first-child { color: rgba(255,255,255,0.7); }
+
+        .dash-card p:first-child { font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+        .dash-card p:last-child { font-size: 1.6rem; font-weight: 800; }
+
+        .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px; }
+        .chart-box { background-color: var(--card-bg); padding: 24px; border-radius: var(--border-radius); width: 100%; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+        .chart-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 16px; color: var(--text-main); }
+
+        .list-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+        .item-card { background-color: var(--card-bg); padding: 20px; border-radius: var(--border-radius); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: all 0.3s; }
+        .item-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .item-card.locked { background-color: var(--bg-body); border-color: var(--border-color); opacity: 0.8; }
+        
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px; }
+        .item-title { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+        .item-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; font-weight: 500;}
+        
+        .img-thumb { width: 55px; height: 55px; border-radius: 12px; object-fit: cover; cursor: pointer; border: 1px solid var(--border-color); }
+        .placeholder-thumb { width: 55px; height: 55px; border-radius: 12px; background: var(--bg-body); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 1px dashed var(--primary); cursor: pointer; color: var(--primary); }
+
+        .search-filter-box { margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .search-input { width: 100%; padding: 14px 20px; border: 1px solid var(--border-color); border-radius: 16px; font-size: 0.9rem; background-color: var(--card-bg); color: var(--text-main); box-shadow: var(--shadow-sm); transition: all 0.3s;}
+        .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        
+        .category-filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+        .category-filter-bar::-webkit-scrollbar { display: none; }
+        .chip-filter { padding: 8px 16px; font-size: 0.8rem; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; white-space: nowrap; cursor: pointer; font-weight: 600; color: var(--text-muted); transition: all 0.2s; }
+        .chip-filter:hover { background-color: var(--bg-body); }
+        .chip-filter.active { background-color: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3); }
+
+        /* Modern Navigation - Bottom on Mobile, Sidebar on Desktop */
+        nav.bottom-nav { 
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background-color: var(--card-bg); 
+            border-top: 1px solid var(--border-color); 
+            display: flex; justify-content: space-around; 
+            padding: 12px 8px; z-index: 100; 
+            border-top-left-radius: 24px; border-top-right-radius: 24px; 
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05); 
+            transition: all 0.3s ease;
+        }
+        .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; flex: 1; min-width: 60px; font-weight: 600; padding: 8px; border-radius: 16px; transition: all 0.3s ease; }
+        .nav-btn.active { color: var(--primary); background: var(--primary-light); }
+        .nav-btn span { font-size: 1.4rem; margin-bottom: 4px; }
+
+        @media(min-width: 768px) {
+            nav.bottom-nav {
+                top: 20px; left: 20px; bottom: 20px; 
+                width: 100px; height: calc(100vh - 40px); 
+                flex-direction: column; justify-content: flex-start; 
+                border-radius: 24px; border: none; 
+                box-shadow: var(--shadow-md); 
+                padding: 30px 10px; gap: 10px; 
+                background-color: var(--sidebar-bg);
+            }
+            .nav-btn { color: rgba(255,255,255,0.6); width: 100%; flex: none; }
+            .nav-btn:hover { background: rgba(255,255,255,0.05); }
+            .nav-btn.active { color: var(--sidebar-text); background: var(--sidebar-active-bg); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+            [data-theme="light"] .nav-btn { color: rgba(255,255,255,0.8); }
+            [data-theme="light"] .nav-btn.active { color: #fff; }
+        }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 200; padding: 16px; visibility: hidden; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); backdrop-filter: blur(4px); }
+        .modal-overlay.open { visibility: visible; opacity: 1; }
+        .modal-content { background-color: var(--card-bg); width: 100%; max-width: 450px; border-radius: 24px; padding: 24px; max-height: 85vh; overflow-y: auto; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); transform: scale(0.95); transition: all 0.3s; }
+        .modal-overlay.open .modal-content { transform: scale(1); }
+        
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .form-input, .form-select { width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 0.9rem; background-color: var(--bg-body); color: var(--text-main); transition: all 0.2s;}
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+        .price-list-item { display: flex; justify-content: space-between; padding: 10px; background: var(--bg-body); border-bottom: 1px solid var(--border-color); align-items: center; border-radius: 8px; margin-bottom: 4px;}
+        .stock-control { display: flex; align-items: center; gap: 10px; background-color: var(--bg-body); padding: 6px 10px; border-radius: 12px; border: 1px solid var(--border-color);}
+        .btn-counter { width: 28px; height: 28px; border-radius: 8px; border: none; background-color: var(--card-bg); font-weight: bold; cursor: pointer; color: var(--text-main); box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+
+        #autosave-toast { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); background: rgba(5, 205, 153, 0.95); color: white; padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: bold; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 999; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(5, 205, 153, 0.3); backdrop-filter: blur(5px);}
+        .spin-anim { animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        #lightbox-img { max-width: 95%; max-height: 95%; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); object-fit: contain; }
+
+        .status-badge { padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; }
+        .s-pending { background: var(--warning-light); color: var(--warning); }
+        .s-progress { background: var(--info-light); color: var(--info); }
+        .s-done { background: var(--success-light); color: var(--success); }
+        .s-delivered { background: var(--primary-light); color: var(--primary); }
+
+        #deadline-toast { position: fixed; top: 20px; right: -350px; width: 320px; background: var(--card-bg); border-left: 6px solid var(--warning); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-md); transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+
+        /* Fix JS Inline Styles for Dark Mode */
+        [data-theme="dark"] [style*="background: white"],
+        [data-theme="dark"] [style*="background:white"] { background-color: var(--card-bg) !important; }
+        [data-theme="dark"] [style*="background: #f9fafb"],
+        [data-theme="dark"] [style*="background:#f9fafb"] { background-color: rgba(255,255,255,0.03) !important; }
+        [data-theme="dark"] [style*="background: #f3f4f6"],
+        [data-theme="dark"] [style*="background:#f3f4f6"],
+        [data-theme="dark"] [style*="background:#fdf2f8"] { background-color: rgba(255,255,255,0.06) !important; }
+        [data-theme="dark"] [style*="#e5e7eb"],
+        [data-theme="dark"] [style*="#d1d5db"],
+        [data-theme="dark"] [style*="#ccc"] { border-color: var(--border-color) !important; border-top-color: var(--border-color) !important; border-bottom-color: var(--border-color) !important; }
+        [data-theme="dark"] [style*="color: gray"],
+        [data-theme="dark"] [style*="color:gray"] { color: var(--text-muted) !important; }
+        [data-theme="dark"] text[fill="#374151"] { fill: var(--text-main) !important; }
+        [data-theme="dark"] line[stroke="#e5e7eb"] { stroke: var(--border-color) !important; }
+        [data-theme="dark"] .live-hpp-banner { background-color: rgba(67, 97, 238, 0.2) !important; color: #829fff !important; }
+    </style>
+</head>
+<body>
+
+    <!-- UI Notifikasi -->
+    <div id="autosave-toast"><span class="spin-anim">⚙️</span> Tersimpan otomatis!</div>
+    <div id="deadline-toast">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--warning); font-size:1rem;">⏰ Pengingat Deadline!</strong>
+            <button onclick="closeDeadlineToast()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-muted);">&times;</button>
+        </div>
+        <div id="deadline-toast-content" style="font-size:0.9rem; color:var(--text-main); max-height: 150px; overflow-y:auto; line-height: 1.5;"></div>
+    </div>
+
+    <div id="lightbox" class="modal-overlay" onclick="closeLightbox()"><img id="lightbox-img" src="" alt="Full Image"></div>
+
+    <nav class="bottom-nav">
+        <button onclick="switchTab('dashboard')" class="nav-btn active" data-target="dashboard"><span>🏠</span>Beranda</button>
+        <button onclick="switchTab('materials')" class="nav-btn" data-target="materials"><span>✂️</span>Stok</button>
+        <button onclick="switchTab('bouquets')" class="nav-btn" data-target="bouquets"><span>💐</span>Buket</button>
+        <button onclick="switchTab('pricelist')" class="nav-btn" data-target="pricelist"><span>📋</span>Harga</button>
+        <button onclick="switchTab('orders')" class="nav-btn" data-target="orders"><span>📦</span>Pesanan</button>
+        <button onclick="switchTab('transactions')" class="nav-btn" data-target="transactions"><span>🧾</span>Kas</button>
+    </nav>
+
+    <div class="app-container">
+        <header>
+            <h1>🌸 FlowRiyaaa</h1>
+            <div class="header-controls">
+                <div class="undo-redo-box">
+                    <button onclick="undo()" class="btn-ur" title="Undo">↶</button>
+                    <button onclick="redo()" class="btn-ur" title="Redo">↷</button>
+                </div>
+                <button onclick="toggleTheme()" id="theme-toggle" class="btn-small btn-secondary">🌙 Dark Mode</button>
+                <button onclick="openSettingsModal()" class="btn-small btn-secondary">⚙️ Notif</button>
+                <button onclick="openBackupModal()" class="btn-small btn-blue">💾 Data</button>
+                <button onclick="openCategoryModal()" class="btn-small btn-secondary">🏷️ Kategori</button>
+            </div>
+        </header>
+
+        <main id="view-dashboard" class="tab-content active">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h2 style="font-size: 1.2rem;">Pantauan Toko</h2>
+                <select id="dash-period" class="form-select" style="width: auto; padding: 6px 12px; font-weight: bold; color: var(--primary);" onchange="renderDashboard()">
+                    <option value="today">Hari Ini</option>
+                    <option value="week">Minggu Ini</option>
+                    <option value="month">Bulan Ini</option>
+                    <option value="all" selected>Semua Waktu</option>
+                </select>
+            </div>
+            
+            <div class="dash-grid">
+                <div class="dash-card income"><p>Pemasukan (Filter)</p><p id="dash-income">Rp 0</p></div>
+                <div class="dash-card expense"><p>Pengeluaran (Filter)</p><p id="dash-expense">Rp 0</p></div>
+                <div class="dash-card profit"><p>Untung Kas (Filter)</p><p id="dash-profit">Rp 0</p></div>
+                <div class="dash-card asset"><p>Nilai Aset (Stok+Buket)</p><p id="dash-asset">Rp 0</p></div>
+            </div>
+
+            <div style="background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 24px;">
+                <h3 style="font-size: 1.05rem; margin-bottom: 12px; color: var(--primary);">📋 Antrean Pesanan Pelanggan</h3>
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700;">
+                    <span>⏳ Menunggu: <b id="dash-ord-pending" style="color:var(--warning); font-size: 1.2rem;">0</b></span>
+                    <span>🛠️ Dikerjakan: <b id="dash-ord-progress" style="color:var(--info); font-size: 1.2rem;">0</b></span>
+                    <span>✅ Ready (Selesai): <b id="dash-ord-done" style="color:var(--success); font-size: 1.2rem;">0</b></span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 24px;">
+                <div style="background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 16px; color: var(--danger);">⚠️ Stok Akan Habis</h3>
+                    <div id="dash-alerts" style="display:flex; flex-direction:column; gap:10px; max-height: 200px; overflow-y: auto; padding-right: 4px;"></div>
+                </div>
+                <div style="background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 16px; color: var(--warning);">⏰ Deadline Terdekat</h3>
+                    <div id="dash-deadlines" style="display:flex; flex-direction:column; gap:10px; max-height: 200px; overflow-y: auto; padding-right: 4px;"></div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-box">
+                    <p class="chart-title">📊 Arus Kas (Masuk vs Keluar)</p>
+                    <div id="svg-chart-container"></div>
+                </div>
+                <div class="chart-box">
+                    <p class="chart-title">🏷️ Analisis Arus Kas Per Kategori</p>
+                    <div id="svg-category-chart-container"></div>
+                </div>
+            </div>
+        </main>
+
+        <main id="view-materials" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h2 style="font-size:1.2rem;">Stok Inventaris</h2>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="toggleLockAll('materials')" class="btn-small btn-secondary">🔒/🔓 Semua</button>
+                    <button onclick="openMaterialModal()" class="btn-small btn-primary">+ Tambah Bahan</button>
+                </div>
+            </div>
+            <div class="search-filter-box">
+                <input type="text" id="search-mat" placeholder="Cari bahan..." class="search-input" oninput="renderMaterials()">
+                <div class="category-filter-bar" id="filter-bar-materials"></div>
+            </div>
+            <div id="materials-list" class="list-container"></div>
+        </main>
+
+        <main id="view-bouquets" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h2 style="font-size:1.2rem;">Katalog Produk</h2>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="toggleLockAll('bouquets')" class="btn-small btn-secondary">🔒/🔓 Semua</button>
+                    <button onclick="openBouquetModal()" class="btn-small btn-primary">+ Resep Buket</button>
+                </div>
+            </div>
+            <div class="search-filter-box">
+                <input type="text" id="search-bq" placeholder="Cari katalog..." class="search-input" oninput="renderBouquets()">
+                <div class="category-filter-bar" id="filter-bar-bouquets"></div>
+            </div>
+            <div id="bouquets-list" class="list-container"></div>
+        </main>
+
+        <main id="view-pricelist" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h2 style="font-size:1.2rem;">Katalog Harga</h2>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="toggleLockAll('pricelists')" class="btn-small btn-secondary">🔒/🔓 Semua</button>
+                    <button onclick="openPricelistModal()" class="btn-small btn-primary">+ Kategori Harga</button>
+                </div>
+            </div>
+            <div id="pricelist-container" style="display: flex; flex-direction: column; gap: 20px;"></div>
+        </main>
+
+        <main id="view-orders" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h2 style="font-size:1.2rem;">Pesanan Pelanggan</h2>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="toggleLockAll('orders')" class="btn-small btn-secondary">🔒/🔓 Semua</button>
+                    <button onclick="openOrderModal()" class="btn-small btn-primary">+ Pesanan Baru</button>
+                </div>
+            </div>
+            <div class="search-filter-box">
+                <input type="text" id="search-ord" placeholder="Cari nama pelanggan..." class="search-input" oninput="renderOrders()">
+                <div class="category-filter-bar" id="filter-bar-orders">
+                    <span class="chip-filter active" onclick="setOrdFilter('Semua')">Semua</span>
+                    <span class="chip-filter" onclick="setOrdFilter('pending')">⏳ Belum</span>
+                    <span class="chip-filter" onclick="setOrdFilter('progress')">🛠️ Proses</span>
+                    <span class="chip-filter" onclick="setOrdFilter('done')">✅ Selesai</span>
+                    <span class="chip-filter" onclick="setOrdFilter('delivered')">🤝 Diterima</span>
+                </div>
+            </div>
+            <div id="orders-list" class="list-container"></div>
+        </main>
+
+        <main id="view-transactions" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h2 style="font-size:1.2rem;">Arus Kas</h2>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="toggleLockAll('transactions')" class="btn-small btn-secondary">🔒/🔓 Semua</button>
+                    <button onclick="openTransactionModal()" class="btn-small btn-primary">+ Catat Kas</button>
+                </div>
+            </div>
+            <div class="search-filter-box">
+                <input type="text" id="search-trx" placeholder="Cari catatan..." class="search-input" oninput="renderTransactions()">
+                <div class="category-filter-bar" id="filter-bar-transactions"></div>
+            </div>
+            <div id="transactions-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </main>
+
+        <div id="modal-settings" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Pengaturan Aplikasi</h3>
+                <div class="form-group">
+                    <label class="form-label" style="color:var(--primary);">1. Notifikasi Deadline Terdekat</label>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Tampilkan pengingat otomatis saat aplikasi dibuka jika ada pesanan mendekati deadline.</p>
+                    <select id="setting-notif" class="form-select" onchange="toggleNotifSetting()">
+                        <option value="on">✅ Aktif</option>
+                        <option value="off">❌ Nonaktif</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-top:20px;">
+                    <label class="form-label" style="color:var(--primary);">2. Audio Penjualan Berhasil</label>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Pilih file audio custom Anda (mp3/wav) untuk suara notifikasi pesanan selesai.</p>
+                    <input type="file" id="setting-audio-file" accept="audio/*" class="form-input" onchange="handleAudioUpload(event)">
+                    <audio id="sell-audio-preview" controls style="width:100%; margin-top:10px; height:40px; border-radius:12px;"></audio>
+                    <button onclick="resetAudio()" class="btn-small btn-danger-light" style="margin-top:10px; width:100%;">Reset ke Suara Sistem</button>
+                </div>
+                <div class="form-group" style="margin-top:20px;">
+                    <label class="form-label" style="color:var(--info);">3. Integrasi Telegram (Personal/Grup/Channel)</label>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Masukkan <b>Bot API Token</b> dan <b>Chat ID / Group ID / Channel ID</b> untuk menerima laporan notifikasi otomatis.</p>
+                    
+                    <input type="text" id="setting-tg-token" class="form-input" placeholder="Bot Token (Misal: 123456:ABC...)" onchange="saveTgSettings()" style="margin-bottom:10px;">
+                    <input type="text" id="setting-tg-chatid" class="form-input" placeholder="Chat/Group/Channel ID (Misal: 123456 atau -1009876)" onchange="saveTgSettings()">
+                    
+                    <p style="font-size:0.75rem; color:var(--warning); margin-top:8px; font-weight:600; line-height:1.5;">*PENTING: Untuk kirim ke Grup/Channel, gunakan ID minus (contoh: -100xxxx) atau username channel (contoh: @channel_toko). Pastikan Bot sudah ditambahkan ke dalam Grup/Channel sebagai Admin!</p>
+                    
+                    <div style="display:flex; gap:10px; margin-top:12px;">
+                        <a href="https://t.me/userinfobot" target="_blank" class="btn-small btn-secondary" style="flex:1; text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center;">Cari Chat ID Pribadi</a>
+                        <button onclick="testTelegram()" class="btn-small btn-blue" style="flex:1;">Kirim Pesan Tes</button>
+                    </div>
+                </div>
+                <div style="text-align:right; margin-top:24px;">
+                    <button onclick="closeModal('modal-settings')" class="btn-small btn-primary">Tutup & Simpan</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-category" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Sub-Kategori FlowRiyaaa</h3>
+                <div class="form-group">
+                    <label class="form-label">Modul Utama</label>
+                    <select id="mgmt-cat-target" class="form-select" onchange="loadCategoryMgmtList()">
+                        <option value="materials">Kategori Bahan Baku</option>
+                        <option value="bouquets">Kategori Buket</option>
+                        <option value="transactions">Kategori Kas</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display:flex; gap:8px;">
+                    <input type="text" id="new-cat-name" placeholder="Nama Kategori Baru..." class="form-input">
+                    <button onclick="addCustomCategory()" class="btn-small btn-primary">Tambah</button>
+                </div>
+                <div id="category-mgmt-list" style="display:flex; flex-direction:column; gap:10px; max-height:250px; overflow-y:auto; margin-top: 16px;"></div>
+                <div style="text-align:right; margin-top:24px;"><button onclick="closeModal('modal-category')" class="btn-small btn-secondary">Tutup</button></div>
+            </div>
+        </div>
+
+        <div id="modal-material" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" id="modal-mat-title" style="margin-bottom:16px;">Bahan Baku</h3>
+                <input type="hidden" id="mat-id">
+                <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                    <div style="flex: 1;">
+                        <label class="form-label">Foto</label>
+                        <input type="file" id="mat-photo" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'mat-preview', 'mat-base64')">
+                        <input type="hidden" id="mat-base64">
+                        <div id="mat-preview" class="placeholder-thumb" onclick="document.getElementById('mat-photo').click()">📷</div>
+                    </div>
+                    <div style="flex: 3;"><label class="form-label">Nama Bahan</label><input type="text" id="mat-name" class="form-input"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Kategori</label><select id="mat-cat" class="form-select"></select></div>
+                
+                <div style="display: flex; gap: 12px;">
+                    <div class="form-group" style="flex: 2;"><label class="form-label">Harga Beli Asli (Rp)</label><input type="number" id="mat-price" class="form-input"></div>
+                    <div class="form-group" style="flex: 1;"><label class="form-label">Margin (%)</label><input type="number" id="mat-margin" value="0" class="form-input" placeholder="Misal: 10"></div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <div class="form-group" style="flex: 1;"><label class="form-label">Stok Aktual</label><input type="number" id="mat-stock" class="form-input"></div>
+                    <div class="form-group" style="flex: 1;"><label class="form-label">Min Alert</label><input type="number" id="mat-min-stock" value="5" class="form-input"></div>
+                </div>
+                <div style="font-size:0.8rem; color:var(--info); margin-bottom:16px; font-weight:bold;">*Menaikkan stok / membuat bahan baru otomatis tercatat sebagai Pengeluaran di Kas.</div>
+                <div style="text-align:right;">
+                    <button onclick="closeModal('modal-material')" class="btn-small btn-secondary">Batal</button>
+                    <button onclick="saveMaterial()" class="btn-small btn-primary">Simpan</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-bouquet" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Katalog Buket</h3>
+                <input type="hidden" id="bq-id">
+                <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                    <div style="flex: 1;">
+                        <label class="form-label">Foto Buket</label>
+                        <input type="file" id="bq-photo" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'bq-preview', 'bq-base64')">
+                        <input type="hidden" id="bq-base64">
+                        <div id="bq-preview" class="placeholder-thumb" onclick="document.getElementById('bq-photo').click()">📷</div>
+                    </div>
+                    <div style="flex: 3;"><label class="form-label">Nama Model</label><input type="text" id="bq-name" class="form-input"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Kategori</label><select id="bq-cat" class="form-select"></select></div>
+                <div style="display: flex; gap:12px;">
+                    <div class="form-group" style="flex:2;"><label class="form-label">Harga Jual (Rp)</label><input type="number" id="bq-price" class="form-input" oninput="calculateLiveHPP()"></div>
+                    <div class="form-group" style="flex:1;"><label class="form-label">Stok Ready</label><input type="number" id="bq-stock" value="0" class="form-input"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="color:var(--primary);">1. Komposisi Bahan (Potong Stok Otomatis)</label>
+                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                        <input type="text" id="search-recipe-mat" class="form-input" placeholder="Cari bahan..." oninput="filterRecipeMats()" style="flex:2; padding:8px 12px; font-size:0.85rem;">
+                        <select id="filter-recipe-cat" class="form-select" onchange="filterRecipeMats()" style="flex:1; padding:8px 12px; font-size:0.85rem;"></select>
+                    </div>
+                    <div id="bq-recipe-selection" style="background:var(--bg-body); border:1px solid var(--border-color); border-radius:12px; padding:12px; max-height:150px; overflow-y:auto;"></div>
+                </div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <label class="form-label" style="color:var(--primary); margin:0;">2. Jasa & Biaya Ops</label>
+                        <button onclick="addCustomFeeRow()" class="btn-small btn-blue">+ Tambah</button>
+                    </div>
+                    <div id="bq-custom-fees-list" style="background:var(--bg-body); border:1px solid var(--border-color); border-radius:12px; padding:12px; margin-top:8px; max-height:120px; overflow-y:auto;"></div>
+                </div>
+                <div class="live-hpp-banner" id="live-hpp-preview" style="background:var(--primary-light); color:var(--primary-hover); padding:12px; border-radius:12px; font-size:0.9rem; font-weight:bold; margin:16px 0;"></div>
+                <div style="text-align:right; margin-top:20px;">
+                    <button onclick="closeModal('modal-bouquet')" class="btn-small btn-secondary">Batal</button>
+                    <button onclick="saveBouquet()" class="btn-small btn-primary">Simpan Katalog</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-sell" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Konfirmasi Penjualan</h3>
+                <input type="hidden" id="sell-bq-id">
+                <div class="form-group">
+                    <label class="form-label">Metode Pembayaran</label>
+                    <select id="sell-method" class="form-select" onchange="toggleSellBank()">
+                        <option value="Cash (Tunai)">Cash (Tunai)</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                        <option value="Lainnya">Lainnya (E-Wallet/QRIS)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="sell-bank-group" style="display:none;">
+                    <label class="form-label">No. Rekening / Catatan Tujuan</label>
+                    <input type="text" id="sell-bank-note" class="form-input" placeholder="Misal: BCA 123456789 a.n Riya">
+                </div>
+                <!-- Mini Kalkulator -->
+                <div class="form-group" id="sell-cash-calc" style="background:var(--bg-body); padding:16px; border-radius:12px; border:1px solid var(--border-color); margin-top:12px;">
+                    <label class="form-label" style="color:var(--primary); margin-bottom:12px; font-size:0.9rem;">🧮 Kalkulator Kembalian</label>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.9rem;">
+                        <span>Total Tagihan:</span>
+                        <strong id="sell-total-bill">Rp 0</strong>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <input type="number" id="sell-cash-received" class="form-input" placeholder="Ketik uang diterima dari pelanggan..." oninput="calcSellChange()">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:1rem; border-top:1px dashed var(--border-color); padding-top:12px;">
+                        <span>Kembalian:</span>
+                        <strong id="sell-cash-change" style="color:var(--success);">Rp 0</strong>
+                    </div>
+                </div>
+
+                <div style="text-align:right; margin-top:24px;">
+                    <button onclick="closeModal('modal-sell')" class="btn-small btn-secondary">Batal</button>
+                    <button onclick="confirmSell()" class="btn-small btn-success" style="background:var(--success); color:white;">Jual Sekarang</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-pricelist" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Kategori Harga</h3>
+                <input type="hidden" id="pl-id">
+                <div class="form-group"><label class="form-label">Nama Kategori Harga</label><input type="text" id="pl-category" placeholder="Misal: Buket Pita Satin" class="form-input"></div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><label class="form-label">Daftar Item & Harga</label><button onclick="addPlItemRow()" class="btn-small btn-blue">+ Item</button></div>
+                    <div id="pl-items-container" style="background:var(--bg-body); padding:12px; border-radius:12px; border:1px solid var(--border-color); max-height:180px; overflow-y:auto;"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Catatan Tambahan</label><input type="text" id="pl-note" placeholder="Misal: FREE Kartu Ucapan" class="form-input"></div>
+                <div style="text-align:right; margin-top:24px;">
+                    <button onclick="closeModal('modal-pricelist')" class="btn-small btn-secondary">Batal</button>
+                    <button onclick="savePricelist()" class="btn-small btn-primary">Simpan Price List</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-order" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Formulir Pesanan</h3>
+                <input type="hidden" id="ord-id">
+                <div class="form-group"><label class="form-label">Nama Pelanggan</label><input type="text" id="ord-cust" class="form-input"></div>
+                <div style="display: flex; gap:12px;">
+                    <div class="form-group" style="flex:1;"><label class="form-label">Deadline Ambil</label><input type="date" id="ord-deadline" class="form-input"></div>
+                    <div class="form-group" style="flex:1;"><label class="form-label">Status Progres</label>
+                        <select id="ord-status" class="form-select">
+                            <option value="pending">⏳ Belum Berjalan</option>
+                            <option value="progress">🛠️ Sedang Berjalan</option>
+                            <option value="done">✅ Selesai (Ready)</option>
+                            <option value="delivered" style="font-weight:bold; color:var(--success);">🤝 Telah Diterima (Ke Kas)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label class="form-label">Rincian Spesifikasi (Ketik Bebas)</label><textarea id="ord-specs" class="form-input" style="height: 80px;" placeholder="Misal: Pita satin 10 tangkai, kupu-kupu..."></textarea></div>
+                <div style="display: flex; gap: 16px; margin-bottom: 16px; align-items:flex-end;">
+                    <div style="flex: 2;"><label class="form-label">Pilih dari Katalog (Auto Harga)</label><select id="ord-calc-helper" class="form-select" onchange="autoFillOrderPrice()"></select></div>
+                    <div style="flex: 1;"><label class="form-label">Total Harga</label><input type="number" id="ord-price" class="form-input"></div>
+                </div>
+                <div style="display: flex; gap:12px; align-items:center;">
+                    <div class="form-group" style="flex:1;"><label class="form-label">Status Bayar</label><select id="ord-payment" class="form-select"><option value="Belum">Belum Bayar</option><option value="DP">DP (Uang Muka)</option><option value="Lunas">Lunas</option></select></div>
+                    <div style="flex: 1;"><label class="form-label">Referensi (Opsional)</label><input type="file" id="ord-photo" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'ord-preview', 'ord-base64')"><input type="hidden" id="ord-base64"><div id="ord-preview" class="placeholder-thumb" onclick="document.getElementById('ord-photo').click()" style="width:100%; height:45px; font-size:0.9rem;">📷 Upload</div></div>
+                </div>
+                <div style="text-align:right; margin-top:24px;">
+                    <button onclick="closeModal('modal-order')" class="btn-small btn-secondary">Batal</button>
+                    <button onclick="saveOrder()" class="btn-small btn-primary">Simpan Pesanan</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-transaction" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" id="modal-trx-title" style="margin-bottom:16px;">Catat Kas Manual</h3>
+                <input type="hidden" id="trx-id">
+                <div class="form-group"><label class="form-label">Arus Kas</label><select id="trx-type" class="form-select"><option value="income">Pemasukan (+)</option><option value="expense">Pengeluaran (-)</option></select></div>
+                <div class="form-group"><label class="form-label">Kategori</label><select id="trx-cat" class="form-select"></select></div>
+                <div class="form-group"><label class="form-label">Nominal (Rp)</label><input type="number" id="trx-amount" placeholder="Nominal" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Catatan</label><input type="text" id="trx-note" placeholder="Keterangan" class="form-input"></div>
+                <div style="text-align:right; margin-top: 24px;"><button onclick="closeModal('modal-transaction')" class="btn-small btn-secondary">Batal</button> <button onclick="saveTransactionManual()" class="btn-small btn-primary">Simpan Transaksi</button></div>
+            </div>
+        </div>
+        
+        <div id="modal-backup" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title" style="margin-bottom:16px;">Pusat Data (Ekspor & Impor)</h3>
+                <div style="background:var(--bg-body); padding:20px; border-radius:16px; border:1px solid var(--border-color); margin-bottom: 20px;">
+                    <h4 style="font-size: 1rem; color: var(--success); margin-bottom: 8px;">📊 Spreadsheet / Excel</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Gabungan 5 Sheet: Bahan, Buket, Transaksi, Pesanan, Pricelist dalam 1 File Offline.</p>
+                    <button onclick="exportExcelXML()" class="btn-small btn-green" style="width:100%; margin-bottom:12px; padding:10px;">📤 Ekspor ke 1 File Excel (.xls)</button>
+                    <label class="btn-small btn-secondary" style="display:block; text-align:center; cursor:pointer; padding:10px;">📥 Impor / Baca File Excel (.xls)<input type="file" accept=".xls,.xml" style="display:none;" onchange="importExcelXML(event)"></label>
+                </div>
+                <div style="background:var(--primary-light); padding:20px; border-radius:16px; border:1px solid rgba(67, 97, 238, 0.2);">
+                    <h4 style="font-size: 1rem; color: var(--primary); margin-bottom: 8px;">🔄 Backup Master JSON</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-main); opacity:0.8; margin-bottom: 16px;">Pindahkan aplikasi beserta pengaturan ke HP lain tanpa gagal ukuran file.</p>
+                    <button onclick="exportSystemJSON()" class="btn-small btn-primary" style="width:100%; margin-bottom:12px; padding:10px;">⬇️ Download Full Backup (.json)</button>
+                    <label class="btn-small btn-secondary" style="display:block; text-align:center; cursor:pointer; padding:10px; background:var(--card-bg);">⬆️ Restore dari File JSON<input type="file" accept=".json" style="display:none;" onchange="importSystemJSON(event)"></label>
+                </div>
+                <div style="text-align:right; margin-top:24px;"><button onclick="closeModal('modal-backup')" class="btn-small btn-secondary">Tutup</button></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // TOGGLE THEME LOGIC
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('flowRiyaaa_theme', newTheme);
+            
+            const themeBtn = document.getElementById('theme-toggle');
+            if(themeBtn) {
+                themeBtn.innerHTML = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+            }
+        }
+
+        // Initialize theme on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('flowRiyaaa_theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            const themeBtn = document.getElementById('theme-toggle');
+            if(themeBtn) {
+                themeBtn.innerHTML = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+            }
+        });
+
+        // INISIALISASI DATABASE & PENGATURAN
+        let db = JSON.parse(localStorage.getItem('flowRiyaaaDB_v8_1')) || {
+            categories: { materials: ['Bunga', 'Kertas', 'Aksesoris'], bouquets: ['Wisuda', 'Ultah'], transactions: ['Operasional', 'Bahan', 'Penjualan'] },
+            materials: [], bouquets: [], transactions: [], pricelists: [], orders: [],
+            activeFilters: { materials: 'Semua', bouquets: 'Semua', transactions: 'Semua' },
+            settings: { deadlineNotif: 'on', sellAudio: '', telegramChatId: '', telegramBotToken: '' }
+        };
+
+        if (!db.settings) db.settings = { deadlineNotif: 'on', sellAudio: '', telegramChatId: '', telegramBotToken: '' };
+        if (typeof db.settings.telegramChatId === 'undefined') db.settings.telegramChatId = '';
+        if (typeof db.settings.telegramBotToken === 'undefined') db.settings.telegramBotToken = '';
+
+        if (!db.pricelists || db.pricelists.length === 0) {
+            db.pricelists = [
+                { id: "pl_1", isLocked: true, category: 'Pita Satin (Tanpa Glitter)', items: [{q:'1 Tangkai', p:10000}, {q:'10 Tangkai', p:85000}, {q:'20 Tangkai', p:165000}, {q:'50 Tangkai', p:395000}], note: '' },
+                { id: "pl_2", isLocked: true, category: 'Pita Satin (Dengan Glitter)', items: [{q:'1 Tangkai', p:15000}, {q:'10 Tangkai', p:90000}, {q:'20 Tangkai', p:175000}, {q:'50 Tangkai', p:420000}], note: '' },
+                { id: "pl_3", isLocked: true, category: 'Buket Uang (Jasa Saja)', items: [{q:'5 Lembar', p:25000}, {q:'20 Lembar', p:65000}, {q:'50 Lembar', p:135000}, {q:'100 Lembar', p:250000}], note: 'FREE Kartu Ucapan' }
+            ];
+        }
+
+        const formatRp = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+        const generateId = () => Date.now().toString() + Math.floor(Math.random() * 100);
+
+        // UNDO/REDO & AUTO-SAVE
+        let historyStack = [JSON.stringify(db)], historyIndex = 0;
+        function pushHistory() {
+            let cur = JSON.stringify(db);
+            if(historyIndex < historyStack.length - 1) historyStack = historyStack.slice(0, historyIndex + 1);
+            if(historyStack[historyIndex] !== cur) { historyStack.push(cur); historyIndex++; }
+            if(historyStack.length > 20) { historyStack.shift(); historyIndex--; }
+        }
+        function undo() { if(historyIndex > 0) { historyIndex--; db = JSON.parse(historyStack[historyIndex]); saveDB(false); renderAll(); } }
+        function redo() { if(historyIndex < historyStack.length - 1) { historyIndex++; db = JSON.parse(historyStack[historyIndex]); saveDB(false); renderAll(); } }
+        
+        function saveDB(showToast = true) {
+            localStorage.setItem('flowRiyaaaDB_v8_1', JSON.stringify(db));
+            if(showToast) { let t = document.getElementById('autosave-toast'); t.style.opacity='1'; setTimeout(()=>t.style.opacity='0', 1500); }
+        }
+        function saveAndRender() { pushHistory(); saveDB(); renderAll(); }
+        document.addEventListener('visibilitychange', () => { if(document.visibilityState==='hidden') saveDB(false); });
+        window.addEventListener('beforeunload', () => saveDB(false));
+
+        // IMAGE HANDLER
+        function handleImageUpload(e, previewId, base64Id) {
+            let file = e.target.files[0]; if(!file) return;
+            let reader = new FileReader();
+            reader.onload = function(evt) {
+                let img = new Image();
+                img.onload = function() {
+                    let canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), maxW = 300, maxH = 300;
+                    let w = img.width, h = img.height;
+                    if(w > maxW) { h *= maxW/w; w = maxW; } if(h > maxH) { w *= maxH/h; h = maxH; }
+                    canvas.width = w; canvas.height = h; ctx.drawImage(img, 0, 0, w, h);
+                    let data = canvas.toDataURL('image/jpeg', 0.6);
+                    let prev = document.getElementById(previewId);
+                    if(prev.tagName === 'DIV') prev.outerHTML = `<img id="${previewId}" class="img-thumb" src="${data}" onclick="document.getElementById('${e.target.id}').click()" style="${previewId==='ord-preview'?'width:100%;height:45px;':''}">`;
+                    else prev.src = data;
+                    document.getElementById(base64Id).value = data;
+                }; img.src = evt.target.result;
+            }; reader.readAsDataURL(file);
+        }
+        function openLightbox(src) { if(src) { document.getElementById('lightbox-img').src = src; openModal('lightbox'); } }
+        function closeLightbox() { closeModal('lightbox'); }
+
+        // NAVIGATION & MODALS
+        function switchTab(tabId) { document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active')); document.getElementById(`view-${tabId}`).classList.add('active'); document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('active'); if(el.dataset.target === tabId) el.classList.add('active'); }); renderAll(); }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        
+        function toggleLock(col, id) { let i = db[col].findIndex(x=>x.id===id); if(i>-1) { db[col][i].isLocked = !db[col][i].isLocked; saveAndRender(); } }
+        function toggleLockAll(col) {
+            if(!db[col] || db[col].length === 0) return;
+            let allLocked = db[col].every(x => x.isLocked);
+            db[col].forEach(x => { x.isLocked = !allLocked; });
+            saveAndRender();
+        }
+
+        function populateDropdowns() {
+            const fill = (id, list) => { let el=document.getElementById(id); if(el) el.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join(''); };
+            fill('mat-cat', db.categories.materials); fill('bq-cat', db.categories.bouquets); fill('trx-cat', db.categories.transactions);
+            fill('filter-recipe-cat', ['Semua'].concat(db.categories.materials));
+            let help = document.getElementById('ord-calc-helper');
+            if(help) {
+                let html = '<option value="">-- Pilih dari Katalog/Pricelist --</option>';
+                db.pricelists.forEach(pl => { html += `<optgroup label="${pl.category}">` + pl.items.map(i => `<option value="${i.p}">${i.q} - ${formatRp(i.p)}</option>`).join('') + `</optgroup>`; });
+                html += `<optgroup label="Buket Ready">` + db.bouquets.map(b => `<option value="${b.price}">${b.name} - ${formatRp(b.price)}</option>`).join('') + `</optgroup>`;
+                help.innerHTML = html;
+            }
+        }
+
+        // TELEGRAM INTEGRASI & NOTIFIKASI
+        async function sendTelegramMessage(text) {
+            const token = db.settings.telegramBotToken;
+            const chatId = db.settings.telegramChatId;
+            if(!token || !chatId) return;
+            const url = `https://api.telegram.org/bot${token}/sendMessage`;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'HTML' })
+                });
+            } catch(e) { console.error("Telegram error", e); }
+        }
+
+        function saveTgSettings() {
+            db.settings.telegramChatId = document.getElementById('setting-tg-chatid').value.trim();
+            db.settings.telegramBotToken = document.getElementById('setting-tg-token').value.trim();
+            saveDB(false);
+        }
+
+        async function testTelegram() {
+            saveTgSettings();
+            if(!db.settings.telegramBotToken || !db.settings.telegramChatId) return alert("Harap isi Bot API Token dan Chat ID Telegram terlebih dahulu!");
+            await sendTelegramMessage("🤖 <b>Halo!</b>\nIntegrasi FlowRiyaaa Smart System dengan Telegram telah berhasil. Anda akan menerima notifikasi penjualan dan pesanan di sini.");
+            alert("Perintah kirim tes dijalankan. Silakan cek Telegram (Grup/Channel/Personal) Anda.");
+        }
+
+        function openSettingsModal() {
+            document.getElementById('setting-notif').value = db.settings.deadlineNotif || 'on';
+            document.getElementById('sell-audio-preview').src = db.settings.sellAudio || '';
+            document.getElementById('setting-tg-token').value = db.settings.telegramBotToken || '';
+            document.getElementById('setting-tg-chatid').value = db.settings.telegramChatId || '';
+            openModal('modal-settings');
+        }
+        function toggleNotifSetting() {
+            db.settings.deadlineNotif = document.getElementById('setting-notif').value;
+            saveDB(false);
+        }
+        function handleAudioUpload(e) {
+            let file = e.target.files[0];
+            if(file) {
+                let reader = new FileReader();
+                reader.onload = function(evt) {
+                    db.settings.sellAudio = evt.target.result;
+                    saveDB(false);
+                    document.getElementById('sell-audio-preview').src = db.settings.sellAudio;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        function resetAudio() {
+            db.settings.sellAudio = '';
+            saveDB(false);
+            document.getElementById('sell-audio-preview').src = '';
+            document.getElementById('setting-audio-file').value = '';
+            alert("Berhasil dikembalikan ke audio bawaan.");
+        }
+        function playSellAudio() {
+            if (db.settings.sellAudio) {
+                let audio = new Audio(db.settings.sellAudio);
+                audio.play().catch(e=>console.log("Audio Error: ", e));
+            } else {
+                try {
+                    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    let osc = ctx.createOscillator();
+                    let gainNode = ctx.createGain();
+                    osc.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(850, ctx.currentTime);
+                    gainNode.gain.setValueAtTime(0.05, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                } catch(e) {}
+            }
+        }
+
+        function checkDeadlines() {
+            if (db.settings.deadlineNotif === 'off') return;
+            
+            let activeOrders = db.orders.filter(o => o.status !== 'done' && o.status !== 'delivered' && o.deadline);
+            let today = new Date(); today.setHours(0,0,0,0);
+            
+            let urgent = [];
+            activeOrders.forEach(o => {
+                let dlDate = new Date(o.deadline + "T00:00:00");
+                let diffDays = Math.ceil((dlDate - today) / (1000 * 60 * 60 * 24));
+                if(diffDays <= 2) urgent.push(`• ${o.cust} <b style="color:var(--danger);">(${diffDays < 0 ? 'Terlewat!' : (diffDays===0 ? 'Hari ini' : 'H-'+diffDays)})</b>`);
+            });
+            
+            if(urgent.length > 0) {
+                document.getElementById('deadline-toast-content').innerHTML = `Segera selesaikan pesanan berikut:<br><br>` + urgent.join('<br>');
+                setTimeout(() => { document.getElementById('deadline-toast').style.right = '20px'; }, 1500);
+                setTimeout(closeDeadlineToast, 12000); 
+            }
+        }
+        function closeDeadlineToast() {
+            document.getElementById('deadline-toast').style.right = '-350px';
+        }
+
+        // KATEGORI MANAGEMENT
+        function openCategoryModal() { loadCategoryMgmtList(); openModal('modal-category'); }
+        function loadCategoryMgmtList() {
+            let tgt = document.getElementById('mgmt-cat-target').value; let cnt = document.getElementById('category-mgmt-list'); cnt.innerHTML = '';
+            db.categories[tgt].forEach((cat, idx) => {
+                cnt.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-body); padding:12px; border:1px solid var(--border-color); border-radius:12px;"><span style="font-size:0.9rem; font-weight:600; color:var(--text-main);">${cat}</span><div><button onclick="editCustomCategory('${tgt}', ${idx})" class="btn-small btn-blue">Edit</button> <button onclick="deleteCustomCategory('${tgt}', ${idx})" class="btn-small btn-danger-light">Hapus</button></div></div>`;
+            });
+        }
+        function addCustomCategory() { let tgt = document.getElementById('mgmt-cat-target').value, val = document.getElementById('new-cat-name').value.trim(); if(val && !db.categories[tgt].includes(val)) { db.categories[tgt].push(val); document.getElementById('new-cat-name').value=''; saveAndRender(); loadCategoryMgmtList(); } }
+        function editCustomCategory(tgt, idx) {
+            let oldVal = db.categories[tgt][idx], newVal = prompt("Ubah Nama Kategori:", oldVal);
+            if(newVal && newVal.trim() !== "" && newVal !== oldVal) {
+                db.categories[tgt][idx] = newVal.trim();
+                if(tgt==='materials') db.materials.forEach(m => { if(m.category===oldVal) m.category=newVal.trim(); });
+                if(tgt==='bouquets') db.bouquets.forEach(b => { if(b.category===oldVal) b.category=newVal.trim(); });
+                if(tgt==='transactions') db.transactions.forEach(t => { if(t.category===oldVal) t.category=newVal.trim(); });
+                saveAndRender(); loadCategoryMgmtList();
+            }
+        }
+        function deleteCustomCategory(tgt, idx) { db.categories[tgt].splice(idx, 1); saveAndRender(); loadCategoryMgmtList(); }
+
+        // DASBOR & GRAFIK
+        function renderDashboard() {
+            let period = document.getElementById('dash-period').value, now = new Date(), filterStart = 0;
+            if(period === 'today') filterStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+            else if(period === 'week') { let d = new Date(now); d.setDate(d.getDate() - d.getDay()); d.setHours(0,0,0,0); filterStart = d.getTime(); }
+            else if(period === 'month') filterStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+            
+            let fTrx = db.transactions.filter(t => t.timestamp >= filterStart);
+            let tInc = fTrx.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0);
+            let tExp = fTrx.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
+            document.getElementById('dash-income').innerText = formatRp(tInc); document.getElementById('dash-expense').innerText = formatRp(tExp); document.getElementById('dash-profit').innerText = formatRp(tInc-tExp);
+            
+            let aMat = db.materials.reduce((s,m)=>s+(m.stock*m.price),0);
+            let aBq = db.bouquets.reduce((s,b)=>{ let h=0; b.recipe.forEach(r=>{let m=db.materials.find(x=>x.id===r.matId); if(m){ let fp=m.price+(m.price*(m.margin||0)/100); h+=fp*r.qty; }}); b.customFees.forEach(f=>h+=Number(f.amount)); return s+(b.stock*h); },0);
+            document.getElementById('dash-asset').innerText = formatRp(aMat + aBq);
+
+            let pP=0, pPr=0, pD=0; db.orders.forEach(o => { if(o.status==='pending') pP++; else if(o.status==='progress') pPr++; else if(o.status==='done') pD++; });
+            document.getElementById('dash-ord-pending').innerText = pP; document.getElementById('dash-ord-progress').innerText = pPr; document.getElementById('dash-ord-done').innerText = pD;
+
+            // Alerts
+            let alertsHtml = ''; let lowStockMaterials = db.materials.filter(m => m.stock <= (m.minStock || 5));
+            if(lowStockMaterials.length > 0) { lowStockMaterials.forEach(m => { alertsHtml += `<div style="background: var(--danger-light); color: var(--danger); padding: 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(239, 68, 68, 0.2);"><span style="display:flex; justify-content:space-between;"><span>${m.name}</span><span>Sisa: ${m.stock}</span></span></div>`; }); } 
+            else alertsHtml = `<div style="color: var(--success); background: var(--success-light); font-size: 0.9rem; font-weight: bold; text-align: center; padding: 12px; border-radius: 12px;">Semua stok aman! ✅</div>`;
+            document.getElementById('dash-alerts').innerHTML = alertsHtml;
+
+            // Deadlines
+            let deadlinesHtml = ''; let activeOrders = db.orders.filter(o => o.status !== 'done' && o.status !== 'delivered' && o.deadline);
+            activeOrders.sort((a, b) => new Date(a.deadline + "T00:00:00") - new Date(b.deadline + "T00:00:00"));
+            let nearestOrders = activeOrders.slice(0, 5);
+            if(nearestOrders.length > 0) {
+                nearestOrders.forEach(o => {
+                    let today = new Date(); today.setHours(0,0,0,0); let dlDate = new Date(o.deadline + "T00:00:00"); let diffDays = Math.ceil((dlDate - today) / (1000 * 60 * 60 * 24));
+                    let colorVar = diffDays < 0 ? 'var(--danger)' : (diffDays <= 2 ? 'var(--warning)' : 'var(--info)');
+                    let textHari = diffDays < 0 ? 'Terlewat!' : (diffDays === 0 ? 'Hari Ini!' : `H-${diffDays}`);
+                    deadlinesHtml += `<div style="background: var(--bg-body); padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center;"><div><b style="display:block; color:var(--text-main); margin-bottom: 4px;">${o.cust}</b><span style="color:var(--text-muted); font-size:0.8rem;">${o.deadline}</span></div><span style="font-weight:900; padding:6px 12px; border-radius:8px; background:${colorVar}; color:white;">${textHari}</span></div>`;
+                });
+            } else deadlinesHtml = `<div style="color: var(--text-muted); font-size: 0.9rem; font-weight: bold; text-align: center; padding: 12px;">Tidak ada pesanan aktif mendesak.</div>`;
+            document.getElementById('dash-deadlines').innerHTML = deadlinesHtml;
+
+            let maxV = Math.max(tInc, tExp, 1000);
+            document.getElementById('svg-chart-container').innerHTML = `<svg width="100%" height="150" viewBox="0 0 300 150" style="background:transparent; border-radius:12px; padding:10px;"><line x1="40" y1="30" x2="280" y2="30" stroke="#e5e7eb" stroke-dasharray="4"/><line x1="40" y1="75" x2="280" y2="75" stroke="#e5e7eb" stroke-dasharray="4"/><line x1="40" y1="120" x2="280" y2="120" stroke="#e5e7eb" stroke-dasharray="4"/><rect x="80" y="${120-(tInc/maxV)*90}" width="50" height="${(tInc/maxV)*90}" fill="#10b981" rx="6"/><text x="105" y="140" font-size="11" text-anchor="middle" font-weight="bold" fill="#374151">Masuk</text><text x="105" y="${115-(tInc/maxV)*90}" font-size="10" text-anchor="middle" font-weight="bold" fill="#10b981">${formatRp(tInc)}</text><rect x="180" y="${120-(tExp/maxV)*90}" width="50" height="${(tExp/maxV)*90}" fill="#ef4444" rx="6"/><text x="205" y="140" font-size="11" text-anchor="middle" font-weight="bold" fill="#374151">Keluar</text><text x="205" y="${115-(tExp/maxV)*90}" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef4444">${formatRp(tExp)}</text></svg>`;
+
+            let catSum = {}; db.categories.transactions.forEach(c => catSum[c] = 0);
+            fTrx.forEach(t => { if(catSum[t.category]!==undefined) catSum[t.category]+=Number(t.amount); });
+            let catH = '<div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">', maxC = Math.max(...Object.values(catSum), 1);
+            Object.keys(catSum).forEach(c => { let p = (catSum[c]/maxC)*100; catH += `<div><div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:6px; color:var(--text-main);"><span>${c}</span><b>${formatRp(catSum[c])}</b></div><div style="width:100%;height:10px;background:#f3f4f6;border-radius:5px;overflow:hidden;"><div style="width:${p}%;height:100%;background:var(--primary);border-radius:5px;"></div></div></div>`; });
+            document.getElementById('svg-category-chart-container').innerHTML = catH + '</div>';
+        }
+
+        function renderAll() {
+            const mFilter = (id, k, lst) => { let h=`<span class="chip-filter ${db.activeFilters[k]==='Semua'?'active':''}" onclick="db.activeFilters['${k}']='Semua'; saveAndRender();">Semua</span>`; lst.forEach(c => h+=`<span class="chip-filter ${db.activeFilters[k]===c?'active':''}" onclick="db.activeFilters['${k}']='${c}'; saveAndRender();">${c}</span>`); let e=document.getElementById(id); if(e) e.innerHTML=h; };
+            mFilter('filter-bar-materials', 'materials', db.categories.materials); mFilter('filter-bar-bouquets', 'bouquets', db.categories.bouquets); mFilter('filter-bar-transactions', 'transactions', db.categories.transactions);
+            renderDashboard(); renderMaterials(); renderBouquets(); renderPricelists(); renderOrders(); renderTransactions();
+        }
+
+        // BAHAN BAKU 
+        function openMaterialModal(id=null) {
+            populateDropdowns(); let m = id ? db.materials.find(x=>x.id===id) : {id:'',name:'',category:'',price:'',margin:0,stock:'',minStock:5,photo:'',isLocked:false};
+            if(m.isLocked) return alert("Terkunci! Buka gembok dulu.");
+            document.getElementById('mat-id').value=m.id; document.getElementById('mat-name').value=m.name; if(id) document.getElementById('mat-cat').value=m.category;
+            document.getElementById('mat-price').value=m.price; document.getElementById('mat-margin').value=m.margin||0; document.getElementById('mat-stock').value=m.stock; document.getElementById('mat-min-stock').value=m.minStock; document.getElementById('mat-base64').value=m.photo||'';
+            let p = document.getElementById('mat-preview'); if(m.photo) p.outerHTML=`<img id="mat-preview" class="img-thumb" src="${m.photo}" onclick="document.getElementById('mat-photo').click()">`; else p.outerHTML=`<div id="mat-preview" class="placeholder-thumb" onclick="document.getElementById('mat-photo').click()">📷</div>`;
+            openModal('modal-material');
+        }
+        function saveMaterial() {
+            let id=document.getElementById('mat-id').value, n=document.getElementById('mat-name').value, c=document.getElementById('mat-cat').value, p=Number(document.getElementById('mat-price').value), mrgn=Number(document.getElementById('mat-margin').value), s=Number(document.getElementById('mat-stock').value), ms=Number(document.getElementById('mat-min-stock').value), ph=document.getElementById('mat-base64').value;
+            if(!n) return;
+            if(id) { 
+                let i=db.materials.findIndex(x=>x.id===id); 
+                let diff = s - db.materials[i].stock;
+                if(diff > 0) { 
+                    db.transactions.push({id:generateId(), timestamp:Date.now(), type:'expense', category:'Bahan', amount: p*diff, note:`Tambah Stok: ${n} (+${diff})`, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked: false});
+                }
+                db.materials[i]=Object.assign(db.materials[i],{name:n,category:c,price:p,margin:mrgn,stock:s,minStock:ms,photo:ph}); 
+            }
+            else {
+                db.materials.push({id:generateId(), name:n, category:c, price:p, margin:mrgn, stock:s, minStock:ms, photo:ph, isLocked:false});
+                db.transactions.push({id:generateId(), timestamp:Date.now(), type:'expense', category:'Bahan', amount: p*s, note:`Stok Awal: ${n} (${s})`, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked: false});
+            }
+            closeModal('modal-material'); saveAndRender();
+        }
+        function adjustStock(id, d) { 
+            let m=db.materials.find(x=>x.id===id); if(m.isLocked) return; 
+            if(d < 0 && m.stock < 1) return;
+            m.stock += d; 
+            if(d > 0) { db.transactions.push({id:generateId(), timestamp:Date.now(), type:'expense', category:'Bahan', amount: m.price*d, note:`Restok Cepat: ${m.name}`, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked: false}); }
+            saveAndRender(); 
+        }
+        function renderMaterials() {
+            let q=document.getElementById('search-mat').value.toLowerCase(), f=db.activeFilters.materials, h='';
+            db.materials.filter(m => (f==='Semua'||m.category===f) && m.name.toLowerCase().includes(q)).forEach(m => {
+                let finalP = m.price + (m.price * (m.margin||0) / 100);
+                let img = m.photo ? `<img src="${m.photo}" class="img-thumb" onclick="openLightbox('${m.photo}')">` : `<div class="placeholder-thumb" style="width:55px;height:55px;font-size:1rem;">❌</div>`;
+                let acts = m.isLocked ? '' : `<button onclick="openMaterialModal('${m.id}')" class="btn-small btn-blue">Edit</button><button onclick="if(confirm('Hapus?')){ db.materials = db.materials.filter(x=>x.id!=='${m.id}'); saveAndRender(); }" class="btn-small btn-danger-light">Del</button>`;
+                h += `<div class="item-card ${m.isLocked?'locked':''}"><div class="item-header"><div style="display:flex;gap:12px;">${img}<div><span class="status-badge" style="background:var(--primary-light); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:0.75rem;">${m.category}</span><h4 class="item-title" style="margin-top:6px;">${m.name}</h4><p class="item-subtitle">HPP: ${formatRp(finalP)} ${m.margin>0?`(${m.margin}%)`:''}</p></div></div><div class="stock-control"><button onclick="adjustStock('${m.id}',-1)" class="btn-counter">-</button><span style="font-weight:bold; color:var(--text-main); font-size:1rem;">${m.stock}</span><button onclick="adjustStock('${m.id}',1)" class="btn-counter">+</button></div></div><div style="display:flex;justify-content:space-between;margin-top:12px;border-top:1px solid var(--border-color);padding-top:12px;"><button onclick="toggleLock('materials','${m.id}')" class="btn-small btn-secondary" style="font-size:1rem;">${m.isLocked?'🔒':'🔓'}</button><div style="display:flex;gap:8px;">${acts}</div></div></div>`;
+            });
+            document.getElementById('materials-list').innerHTML = h || '<p style="color:var(--text-muted); font-weight:600;">Data kosong.</p>';
+        }
+
+        // BUKET & KALKULATOR JUAL
+        function filterRecipeMats() {
+            let q = document.getElementById('search-recipe-mat').value.toLowerCase(), c = document.getElementById('filter-recipe-cat').value;
+            document.querySelectorAll('.recipe-row-item').forEach(row => {
+                let name = row.getAttribute('data-name').toLowerCase(), cat = row.getAttribute('data-cat');
+                row.style.display = (name.includes(q) && (c==='Semua' || cat===c)) ? 'flex' : 'none';
+            });
+        }
+        function openBouquetModal(id=null) {
+            populateDropdowns(); let b = id ? db.bouquets.find(x=>x.id===id) : {id:'',name:'',category:'',price:'',stock:0,recipe:[],customFees:[],photo:'',isLocked:false};
+            if(b.isLocked) return alert("Terkunci!");
+            document.getElementById('bq-id').value=b.id; document.getElementById('bq-name').value=b.name; if(id) document.getElementById('bq-cat').value=b.category; document.getElementById('bq-price').value=b.price; document.getElementById('bq-stock').value=b.stock; document.getElementById('bq-base64').value=b.photo||'';
+            let p = document.getElementById('bq-preview'); if(b.photo) p.outerHTML=`<img id="bq-preview" class="img-thumb" src="${b.photo}" onclick="document.getElementById('bq-photo').click()">`; else p.outerHTML=`<div id="bq-preview" class="placeholder-thumb" onclick="document.getElementById('bq-photo').click()">📷</div>`;
+            
+            let rcH = ''; db.materials.forEach(m => { 
+                let r=b.recipe.find(x=>x.matId===m.id); 
+                rcH+=`<div class="recipe-row-item" data-name="${m.name}" data-cat="${m.category}" style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><input type="checkbox" value="${m.id}" class="rc-cb" ${r?'checked':''} onchange="calculateLiveHPP()" style="width:18px;height:18px;"><span style="flex:1;font-size:0.9rem; color:var(--text-main);">[${m.stock}] ${m.name}</span><input type="number" id="qty-${m.id}" value="${r?r.qty:''}" class="form-input" style="width:70px;padding:6px;text-align:center;" placeholder="Jml" oninput="calculateLiveHPP()"></div>`; 
+            });
+            document.getElementById('bq-recipe-selection').innerHTML = rcH; document.getElementById('bq-custom-fees-list').innerHTML = '';
+            document.getElementById('search-recipe-mat').value = ''; filterRecipeMats();
+            if(b.customFees.length>0) b.customFees.forEach(f => addCustomFeeRow(f.name, f.amount)); else if(!id) addCustomFeeRow('Jasa Rangkai', 0);
+            openModal('modal-bouquet'); calculateLiveHPP();
+        }
+        function addCustomFeeRow(n='', a='') { let id = 'fee-'+generateId(); document.getElementById('bq-custom-fees-list').insertAdjacentHTML('beforeend', `<div class="fee-row" id="${id}" style="display:flex;gap:8px;margin-bottom:8px;"><input type="text" value="${n}" class="form-input f-name" placeholder="Nama Biaya"><input type="number" value="${a}" class="form-input f-amt" placeholder="Rp" style="width:110px;" oninput="calculateLiveHPP()"><button onclick="document.getElementById('${id}').remove(); calculateLiveHPP();" class="btn-small btn-danger-light">X</button></div>`); calculateLiveHPP(); }
+        function calculateLiveHPP() {
+            let hB=0, hJ=0; document.querySelectorAll('.rc-cb:checked').forEach(c => { let q=Number(document.getElementById('qty-'+c.value).value), m=db.materials.find(x=>x.id===c.value); if(m&&q>0){ let fp=m.price+(m.price*(m.margin||0)/100); hB+=fp*q; } });
+            document.querySelectorAll('.fee-row').forEach(r => hJ+=Number(r.querySelector('.f-amt').value)); let pr=Number(document.getElementById('bq-price').value);
+            document.getElementById('live-hpp-preview').innerHTML = `HPP Bahan: ${formatRp(hB)} <br> Jasa/Ops: ${formatRp(hJ)} <br> <b>Total HPP: ${formatRp(hB+hJ)}</b> <br> Margin Bersih: ${formatRp(pr-(hB+hJ))}`;
+        }
+        function saveBouquet() {
+            let id=document.getElementById('bq-id').value, n=document.getElementById('bq-name').value, c=document.getElementById('bq-cat').value, p=Number(document.getElementById('bq-price').value), s=Number(document.getElementById('bq-stock').value), ph=document.getElementById('bq-base64').value;
+            let r=[], f=[]; document.querySelectorAll('.rc-cb:checked').forEach(cb => { let q=Number(document.getElementById('qty-'+cb.value).value); if(q>0) r.push({matId:cb.value, qty:q}); });
+            document.querySelectorAll('.fee-row').forEach(row => { let fn=row.querySelector('.f-name').value, fa=Number(row.querySelector('.f-amt').value); if(fn||fa) f.push({name:fn,amount:fa}); });
+            if(!n) return; if(id) { let i=db.bouquets.findIndex(x=>x.id===id); db.bouquets[i]=Object.assign(db.bouquets[i],{name:n,category:c,price:p,stock:s,recipe:r,customFees:f,photo:ph}); }
+            else db.bouquets.push({id:generateId(),name:n,category:c,price:p,stock:s,recipe:r,customFees:f,photo:ph,isLocked:false});
+            closeModal('modal-bouquet'); saveAndRender();
+        }
+        function actBouquet(id, act) {
+            let b=db.bouquets.find(x=>x.id===id); if(b.isLocked) return alert("Terkunci!");
+            if(act==='prod') { if(!b.recipe.every(r=>{let m=db.materials.find(x=>x.id===r.matId); return m && m.stock>=r.qty;})) return alert("Bahan kurang!"); b.recipe.forEach(r => db.materials.find(x=>x.id===r.matId).stock-=r.qty); b.stock++; saveAndRender(); }
+            else if(act==='sell') { 
+                if(b.stock<=0) return alert("Stok 0! Rangkai dulu."); 
+                document.getElementById('sell-bq-id').value = id; 
+                document.getElementById('sell-method').value = 'Cash (Tunai)'; 
+                document.getElementById('sell-bank-note').value = ''; 
+                
+                document.getElementById('sell-total-bill').innerText = formatRp(b.price);
+                document.getElementById('sell-cash-received').value = '';
+                document.getElementById('sell-cash-change').innerText = 'Rp 0';
+                
+                toggleSellBank(); 
+                openModal('modal-sell');
+            }
+        }
+        function toggleSellBank() { 
+            let m = document.getElementById('sell-method').value; 
+            document.getElementById('sell-bank-group').style.display = m !== 'Cash (Tunai)' ? 'block' : 'none'; 
+            document.getElementById('sell-cash-calc').style.display = m === 'Cash (Tunai)' ? 'block' : 'none'; 
+        }
+        function calcSellChange() {
+            let id = document.getElementById('sell-bq-id').value;
+            let b = db.bouquets.find(x => x.id === id);
+            if(b) {
+                let received = Number(document.getElementById('sell-cash-received').value);
+                let change = received - b.price;
+                let el = document.getElementById('sell-cash-change');
+                if(!received) { el.innerText = 'Rp 0'; el.style.color = 'var(--text-main)'; }
+                else if(change >= 0) { el.innerText = formatRp(change); el.style.color = 'var(--success)'; }
+                else { el.innerText = 'Kurang: ' + formatRp(Math.abs(change)); el.style.color = 'var(--danger)'; }
+            }
+        }
+        function confirmSell() {
+            let id = document.getElementById('sell-bq-id').value, mth = document.getElementById('sell-method').value, not = document.getElementById('sell-bank-note').value;
+            let b=db.bouquets.find(x=>x.id===id); b.stock--; let finalNote = `Jual: ${b.name} (${mth}${not ? ' - '+not : ''})`;
+            db.transactions.push({id:generateId(), timestamp:Date.now(), type:'income', category:'Penjualan', amount:b.price, note:finalNote, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked:false}); 
+            
+            // Telegram Notification
+            sendTelegramMessage(`💰 <b>Penjualan Baru Berhasil!</b>\nProduk: ${b.name}\nTotal: ${formatRp(b.price)}\nMetode: ${mth}${not ? ' - '+not : ''}`);
+
+            closeModal('modal-sell'); saveAndRender();
+            playSellAudio(); 
+        }
+        function renderBouquets() {
+            let q=document.getElementById('search-bq').value.toLowerCase(), f=db.activeFilters.bouquets, h='';
+            db.bouquets.filter(b => (f==='Semua'||b.category===f) && b.name.toLowerCase().includes(q)).forEach(b => {
+                let hB=0, hJ=0; b.recipe.forEach(r=>{let m=db.materials.find(x=>x.id===r.matId); if(m){ let fp=m.price+(m.price*(m.margin||0)/100); hB+=fp*r.qty; }}); b.customFees.forEach(f=>hJ+=Number(f.amount));
+                let img = b.photo ? `<img src="${b.photo}" class="img-thumb" onclick="openLightbox('${b.photo}')">` : `<div class="placeholder-thumb" style="width:55px;height:55px;font-size:1rem;">❌</div>`;
+                let acts = b.isLocked ? '' : `<button onclick="actBouquet('${b.id}','prod')" class="btn-small btn-secondary flex-1" style="flex:1;">Rangkai</button><button onclick="actBouquet('${b.id}','sell')" class="btn-small btn-green flex-1" style="flex:1;">Jual</button><button onclick="openBouquetModal('${b.id}')" class="btn-small btn-blue">Edit</button><button onclick="if(confirm('Hapus?')){ db.bouquets=db.bouquets.filter(x=>x.id!=='${b.id}'); saveAndRender(); }" class="btn-small btn-danger-light">Del</button>`;
+                h += `<div class="item-card ${b.isLocked?'locked':''}"><div class="item-header"><div style="display:flex;gap:12px;">${img}<div><span class="status-badge" style="background:var(--primary-light); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:0.75rem;">${b.category}</span><h4 class="item-title" style="margin-top:6px;">${b.name}</h4><p class="item-subtitle">HPP Total: ${formatRp(hB+hJ)}</p></div></div><div style="text-align:right;"><span class="status-badge btn-blue" style="background:var(--info-light); color:var(--info);">Ready: ${b.stock}</span><p style="font-weight:900; font-size:1.2rem; color:var(--primary); margin-top:10px;">${formatRp(b.price)}</p></div></div><div style="display:flex;gap:10px;margin-top:16px;border-top:1px solid var(--border-color);padding-top:16px;"><button onclick="toggleLock('bouquets','${b.id}')" class="btn-small btn-secondary" style="font-size:1rem;">${b.isLocked?'🔒':'🔓'}</button><div style="display:flex;gap:8px;width:100%;">${acts}</div></div></div>`;
+            }); document.getElementById('bouquets-list').innerHTML = h || '<p style="color:var(--text-muted); font-weight:600;">Data kosong.</p>';
+        }
+
+        // PRICE LIST
+        function openPricelistModal(id=null) {
+            let pl = id ? db.pricelists.find(x=>x.id===id) : {id:'', category:'', items:[], note:'', isLocked:false};
+            if(pl.isLocked) return alert("Katalog harga terkunci!");
+            document.getElementById('pl-id').value = pl.id; document.getElementById('pl-category').value = pl.category; document.getElementById('pl-note').value = pl.note;
+            document.getElementById('pl-items-container').innerHTML = ''; if(pl.items.length > 0) pl.items.forEach(i => addPlItemRow(i.q, i.p)); else addPlItemRow(); openModal('modal-pricelist');
+        }
+        function addPlItemRow(q='', p='') { let id = 'pl-row-'+generateId(); document.getElementById('pl-items-container').insertAdjacentHTML('beforeend', `<div class="price-list-item" id="${id}"><input type="text" class="form-input pl-q" value="${q}" placeholder="Tangkai/Lembar" style="width:45%;"><input type="number" class="form-input pl-p" value="${p}" placeholder="Harga (Rp)" style="width:45%;"><button onclick="document.getElementById('${id}').remove()" class="btn-small btn-danger-light">X</button></div>`); }
+        function savePricelist() { let id=document.getElementById('pl-id').value, cat=document.getElementById('pl-category').value, note=document.getElementById('pl-note').value, items=[]; document.querySelectorAll('.price-list-item').forEach(r=>{let q=r.querySelector('.pl-q').value, p=Number(r.querySelector('.pl-p').value); if(q||p) items.push({q,p});}); if(!cat) return; if(id) { let i=db.pricelists.findIndex(x=>x.id===id); db.pricelists[i]=Object.assign(db.pricelists[i],{category:cat,items,note}); } else db.pricelists.push({id:generateId(),category:cat,items,note,isLocked:false}); closeModal('modal-pricelist'); saveAndRender(); }
+        function renderPricelists() {
+            let h = ''; db.pricelists.forEach(pl => {
+                let its = pl.items.map(i => `<div style="display:flex;justify-content:space-between;font-size:0.9rem;border-bottom:1px dashed var(--border-color);padding:8px 0; color:var(--text-main);"><span>${i.q}</span><b>${formatRp(i.p)}</b></div>`).join('');
+                let acts = pl.isLocked ? '' : `<button onclick="openPricelistModal('${pl.id}')" class="btn-small btn-blue">Edit</button> <button onclick="if(confirm('Hapus?')){ db.pricelists = db.pricelists.filter(x=>x.id!=='${pl.id}'); saveAndRender(); }" class="btn-small btn-danger-light">Hapus</button>`;
+                h += `<div style="background:var(--card-bg); border-radius:var(--border-radius); padding:24px; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;"><h4 style="color:var(--primary); font-size:1.1rem;">${pl.category}</h4><button onclick="toggleLock('pricelists','${pl.id}')" class="btn-small btn-secondary" style="font-size:1.1rem;">${pl.isLocked?'🔒':'🔓'}</button></div><div style="margin-bottom:16px;">${its}</div>${pl.note ? `<p style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-body); padding:10px; border-radius:8px; margin-bottom:16px; font-weight:600;">📌 ${pl.note}</p>` : ''}<div style="text-align:right;">${acts}</div></div>`;
+            }); document.getElementById('pricelist-container').innerHTML = h;
+        }
+
+        // PESANAN (DENGAN ACTION TERIMA)
+        let ordActiveFilter = 'Semua'; function setOrdFilter(v) { ordActiveFilter = v; renderOrders(); }
+        function openOrderModal(id=null) {
+            populateDropdowns(); let o = id ? db.orders.find(x=>x.id===id) : {id:'', cust:'', deadline:'', status:'pending', specs:'', price:'', payment:'Belum', photo:'', isLocked:false};
+            if(o.isLocked) return alert("Pesanan terkunci!");
+            document.getElementById('ord-id').value=o.id; document.getElementById('ord-cust').value=o.cust; document.getElementById('ord-deadline').value=o.deadline; document.getElementById('ord-status').value=o.status; document.getElementById('ord-specs').value=o.specs; document.getElementById('ord-price').value=o.price; document.getElementById('ord-payment').value=o.payment; document.getElementById('ord-base64').value=o.photo||'';
+            let p = document.getElementById('ord-preview'); if(o.photo) p.outerHTML=`<img id="ord-preview" class="img-thumb" src="${o.photo}" onclick="document.getElementById('ord-photo').click()" style="width:100%; height:45px;">`; else p.outerHTML=`<div id="ord-preview" class="placeholder-thumb" onclick="document.getElementById('ord-photo').click()" style="width:100%; height:45px; font-size:0.9rem;">📷 Upload</div>`;
+            openModal('modal-order');
+        }
+        function autoFillOrderPrice() { let v = document.getElementById('ord-calc-helper').value; if(v) document.getElementById('ord-price').value = v; }
+        
+        function markOrderDelivered(id) {
+            let o = db.orders.find(x=>x.id===id); if(o.isLocked) return alert("Terkunci!");
+            if(o.isPaidToKas) return alert("Sudah masuk kas!");
+            if(confirm(`Tandai pesanan ${o.cust} telah diterima dan masukkan Rp${o.price.toLocaleString('id-ID')} ke Pemasukan Kas secara otomatis?`)) {
+                o.status = 'delivered'; o.payment = 'Lunas'; o.isPaidToKas = true;
+                db.transactions.push({id:generateId(), timestamp:Date.now(), type:'income', category:'Penjualan', amount:o.price, note:`Pesanan Selesai: ${o.cust}`, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked: false});
+                
+                // Telegram Notification
+                sendTelegramMessage(`✅ <b>Pesanan Telah Diterima Pelanggan!</b>\nNama: ${o.cust}\nTotal Masuk Kas: ${formatRp(o.price)}`);
+
+                saveAndRender();
+                playSellAudio(); 
+            }
+        }
+
+        function saveOrder() {
+            let id=document.getElementById('ord-id').value, c=document.getElementById('ord-cust').value, dl=document.getElementById('ord-deadline').value, s=document.getElementById('ord-status').value, sp=document.getElementById('ord-specs').value, pr=Number(document.getElementById('ord-price').value), pay=document.getElementById('ord-payment').value, ph=document.getElementById('ord-base64').value;
+            if(!c) return alert("Nama wajib diisi!");
+            
+            let isPaid = false;
+            if(id) { let i = db.orders.findIndex(x=>x.id===id); isPaid = db.orders[i].isPaidToKas; }
+            
+            if(s === 'delivered' && !isPaid) {
+                pay = 'Lunas';
+                isPaid = true;
+                db.transactions.push({id:generateId(), timestamp:Date.now(), type:'income', category:'Penjualan', amount:pr, note:`Pesanan Selesai: ${c}`, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked:false});
+                sendTelegramMessage(`✅ <b>Pesanan Telah Diterima Pelanggan!</b>\nNama: ${c}\nTotal Masuk Kas: ${formatRp(pr)}`);
+                playSellAudio(); 
+            }
+
+            if(id) { 
+                let i = db.orders.findIndex(x=>x.id===id); 
+                db.orders[i]=Object.assign(db.orders[i],{cust:c,deadline:dl,status:s,specs:sp,price:pr,payment:pay,photo:ph,isPaidToKas:isPaid}); 
+            } else {
+                db.orders.push({id:generateId(), cust:c, deadline:dl, status:s, specs:sp, price:pr, payment:pay, photo:ph, isLocked:false, isPaidToKas:isPaid});
+                sendTelegramMessage(`📦 <b>Pesanan Baru Dibuat!</b>\nPelanggan: ${c}\nDeadline: ${dl}\nTotal: ${formatRp(pr)}\nStatus Bayar: ${pay}`);
+            }
+            
+            closeModal('modal-order'); saveAndRender();
+        }
+
+        function renderOrders() {
+            document.querySelectorAll('#filter-bar-orders .chip-filter').forEach(el => { el.classList.remove('active'); if((el.innerText.includes('Semua') && ordActiveFilter==='Semua') || el.onclick.toString().includes(`'${ordActiveFilter}'`)) el.classList.add('active'); });
+            let q = document.getElementById('search-ord').value.toLowerCase(), h = '';
+            db.orders.filter(o => (ordActiveFilter==='Semua'||o.status===ordActiveFilter) && o.cust.toLowerCase().includes(q)).forEach(o => {
+                let sC = o.status==='pending'?'s-pending':(o.status==='progress'?'s-progress':(o.status==='done'?'s-done':'s-delivered'));
+                let sT = o.status==='pending'?'⏳ Menunggu':(o.status==='progress'?'🛠️ Proses':(o.status==='done'?'✅ Selesai':'🤝 Diterima'));
+                let pC = o.payment==='Lunas'?'var(--success)':(o.payment==='DP'?'var(--warning)':'var(--danger)');
+                let img = o.photo ? `<img src="${o.photo}" style="width:60px;height:60px;object-fit:cover;border-radius:12px;cursor:pointer; border:1px solid var(--border-color);" onclick="openLightbox('${o.photo}')">` : '';
+                
+                let acts = o.isLocked ? '' : `<button onclick="openOrderModal('${o.id}')" class="btn-small btn-blue">Edit</button> <button onclick="if(confirm('Hapus?')){ db.orders = db.orders.filter(x=>x.id!=='${o.id}'); saveAndRender(); }" class="btn-small btn-danger-light">Del</button>`;
+                let actDeliv = (!o.isLocked && o.status !== 'delivered' && !o.isPaidToKas) ? `<button onclick="markOrderDelivered('${o.id}')" class="btn-small btn-green">Diterima (Kas)</button>` : '';
+
+                h += `<div class="item-card ${o.isLocked?'locked':''}"><div style="display:flex; justify-content:space-between; margin-bottom:12px;"><span class="status-badge ${sC}">${sT}</span><span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Deadline: ${o.deadline||'-'}</span></div><div style="display:flex; gap:12px; align-items:flex-start;">${img}<div style="flex:1;"><h4 style="margin-bottom:6px; font-size:1.05rem; color:var(--text-main);">👤 ${o.cust}</h4><p style="font-size:0.85rem; color:var(--text-main); background:var(--bg-body); padding:8px 10px; border-radius:8px;">${o.specs||'Tidak ada catatan khusus.'}</p></div></div><div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:16px; border-top:1px solid var(--border-color); padding-top:16px;"><div><p style="font-size:0.8rem; font-weight:bold; color:${pC}; border:1px solid ${pC}; padding:4px 8px; border-radius:6px; display:inline-block; background:var(--card-bg);">Bayar: ${o.payment}</p><br><b style="font-size:1.15rem; color:var(--primary); display:inline-block; margin-top:8px;">${formatRp(o.price)}</b></div><div style="display:flex; gap:8px; align-items:center;"><button onclick="toggleLock('orders','${o.id}')" class="btn-small btn-secondary" style="font-size:1rem;">${o.isLocked?'🔒':'🔓'}</button>${actDeliv}${acts}</div></div></div>`;
+            }); document.getElementById('orders-list').innerHTML = h || '<p style="color:var(--text-muted); font-weight:600;">Data kosong.</p>';
+        }
+
+        // TRANSAKSI KAS
+        function openTransactionModal(id=null) {
+            populateDropdowns(); let t = id ? db.transactions.find(x=>x.id===id) : {id:'', type:'income', category:'', amount:'', note:'', isLocked:false};
+            if(t.isLocked) return alert("Transaksi terkunci!");
+            document.getElementById('trx-id').value=t.id; document.getElementById('trx-type').value=t.type; if(id) document.getElementById('trx-cat').value=t.category; document.getElementById('trx-amount').value=t.amount; document.getElementById('trx-note').value=t.note; document.getElementById('modal-trx-title').innerText = id ? "Edit Kas" : "Catat Kas Manual"; openModal('modal-transaction');
+        }
+        function saveTransactionManual() {
+            let id=document.getElementById('trx-id').value, t=document.getElementById('trx-type').value, c=document.getElementById('trx-cat').value, a=Number(document.getElementById('trx-amount').value), n=document.getElementById('trx-note').value;
+            if(!a||!n) return;
+            if(id) { let i=db.transactions.findIndex(x=>x.id===id); db.transactions[i]=Object.assign(db.transactions[i],{type:t,category:c,amount:a,note:n}); }
+            else db.transactions.push({id:generateId(), timestamp:Date.now(), type:t, category:c, amount:a, note:n, date:new Date().toLocaleString('id-ID',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), isLocked: false});
+            closeModal('modal-transaction'); saveAndRender();
+        }
+        function renderTransactions() {
+            let q = document.getElementById('search-trx').value.toLowerCase(), f = db.activeFilters.transactions, h = '';
+            [...db.transactions].sort((a,b)=>b.timestamp-a.timestamp).filter(t => (f==='Semua'||t.category===f) && t.note.toLowerCase().includes(q)).forEach(t => {
+                let lockBtn = `<button onclick="toggleLock('transactions','${t.id}')" style="background:var(--bg-body);border:1px solid var(--border-color);border-radius:8px;padding:6px 10px;color:var(--text-main);font-size:0.9rem;cursor:pointer;margin-right:8px;transition:all 0.2s;" title="Kunci/Buka">${t.isLocked?'🔒':'🔓'}</button>`;
+                let acts = t.isLocked ? '' : `<button onclick="openTransactionModal('${t.id}')" class="btn-small btn-blue" style="margin-right:8px;">Edit</button><button onclick="if(confirm('Hapus?')){ db.transactions = db.transactions.filter(x=>x.id!=='${t.id}'); saveAndRender(); }" class="btn-small btn-danger-light">Hapus</button>`;
+                
+                h += `<div style="background:${t.isLocked?'var(--bg-body)':'var(--card-bg)'}; padding:20px; border-radius:var(--border-radius); display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border-color); box-shadow:var(--shadow-sm); transition:all 0.3s;"><div style="flex:1;"><span style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">${t.date} • <b style="color:var(--primary); padding:2px 8px; background:var(--primary-light); border-radius:6px; margin-left:4px;">${t.category}</b></span><p style="font-size:1.05rem; font-weight:700; margin-top:8px; color:var(--text-main);">${t.note}</p></div><div style="text-align:right;"><span style="font-weight:900; font-size:1.2rem; color:${t.type==='income'?'var(--success)':'var(--danger)'}; display:block;">${t.type==='income'?'+':'-'}${formatRp(t.amount)}</span><div style="margin-top:12px; display:flex; align-items:center; justify-content:flex-end;">${lockBtn}${acts}</div></div></div>`;
+            }); document.getElementById('transactions-list').innerHTML = h || '<p style="color:var(--text-muted); font-weight:600;">Data kosong.</p>';
+        }
+
+        // PUSAT DATA (BACKUP/RESTORE)
+        function openBackupModal() { openModal('modal-backup'); }
+        function exportExcelXML() {
+            const esc = (str) => (str||'').toString().replace(/[<>&'"]/g, c => { switch(c) { case '<': return '&lt;'; case '>': return '&gt;'; case '&': return '&amp;'; case '\'': return '&apos;'; case '"': return '&quot;'; } });
+            let xml = `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">`;
+            const ms = (n, rs, hs) => {
+                let s = `\n<Worksheet ss:Name="${n}"><Table>\n<Row>` + hs.map(h => `<Cell><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('') + `</Row>\n`;
+                rs.forEach(r => { s += `<Row>` + r.map(c => { let t = isNaN(c) || c==='' ? "String" : "Number"; return `<Cell><Data ss:Type="${t}">${esc(c)}</Data></Cell>`; }).join('') + `</Row>\n`; }); return s + `</Table></Worksheet>`;
+            };
+            xml += ms("Bahan Baku", db.materials.map(m => [m.id, m.name, m.category, m.price, m.margin||0, m.stock, m.minStock, m.isLocked?'Yes':'No']), ["ID", "Nama", "Kategori", "Harga Beli", "Margin (%)", "Stok", "MinStok", "Terkunci"]);
+            xml += ms("Katalog Buket", db.bouquets.map(b => [b.id, b.name, b.category, b.price, b.stock, JSON.stringify(b.recipe), JSON.stringify(b.customFees), b.isLocked?'Yes':'No']), ["ID", "Nama", "Kategori", "Harga", "Stok", "ResepJSON", "BiayaJSON", "Terkunci"]);
+            xml += ms("Transaksi Kas", db.transactions.map(t => [t.id, t.timestamp, t.date, t.type, t.category, t.amount, t.note, t.isLocked?'Yes':'No']), ["ID", "Timestamp", "Tanggal", "Tipe", "Kategori", "Nominal", "Catatan", "Terkunci"]);
+            xml += ms("Pesanan", db.orders.map(o => [o.id, o.cust, o.deadline, o.status, o.specs, o.price, o.payment, o.isLocked?'Yes':'No']), ["ID", "Pelanggan", "Deadline", "Status", "Rincian", "Harga", "Pembayaran", "Terkunci"]);
+            xml += ms("Pricelist", db.pricelists.map(p => [p.id, p.category, JSON.stringify(p.items), p.note, p.isLocked?'Yes':'No']), ["ID", "Kategori", "ItemsJSON", "Catatan", "Terkunci"]);
+            xml += `\n</Workbook>`;
+            let a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([xml], {type: 'application/vnd.ms-excel'})); a.download = `FlowRiyaaa_Data_${Date.now()}.xls`; a.click();
+        }
+        function importExcelXML(e) {
+            let f = e.target.files[0]; if(!f) return; let r = new FileReader();
+            r.onload = function(ev) {
+                try {
+                    let xmlDoc = new DOMParser().parseFromString(ev.target.result, "text/xml"); let ws = xmlDoc.getElementsByTagName("Worksheet");
+                    if(ws.length === 0) throw "Format Invalid";
+                    let tb = { materials:[], bouquets:[], transactions:[], orders:[], pricelists:[] };
+                    for(let i=0; i<ws.length; i++) {
+                        let nm = ws[i].getAttribute("ss:Name"), rs = ws[i].getElementsByTagName("Row");
+                        for(let j=1; j<rs.length; j++) {
+                            let cs = rs[j].getElementsByTagName("Cell");
+                            let gV = (idx) => { let d = cs[idx]?cs[idx].getElementsByTagName("Data")[0]:null; return d?d.textContent:""; };
+                            if(nm==="Bahan Baku" && cs.length>=6) tb.materials.push({id:gV(0), name:gV(1), category:gV(2), price:Number(gV(3)), margin:Number(gV(4)), stock:Number(gV(5)), minStock:Number(gV(6)||5), isLocked:gV(7)==='Yes'});
+                            else if(nm==="Katalog Buket" && cs.length>=5) tb.bouquets.push({id:gV(0), name:gV(1), category:gV(2), price:Number(gV(3)), stock:Number(gV(4)), recipe:JSON.parse(gV(5)||'[]'), customFees:JSON.parse(gV(6)||'[]'), isLocked:gV(7)==='Yes'});
+                            else if(nm==="Transaksi Kas" && cs.length>=6) tb.transactions.push({id:gV(0), timestamp:Number(gV(1)), date:gV(2), type:gV(3), category:gV(4), amount:Number(gV(5)), note:gV(6), isLocked:gV(7)==='Yes'});
+                            else if(nm==="Pesanan" && cs.length>=6) tb.orders.push({id:gV(0), cust:gV(1), deadline:gV(2), status:gV(3), specs:gV(4), price:Number(gV(5)), payment:gV(6), isLocked:gV(7)==='Yes'});
+                            else if(nm==="Pricelist" && cs.length>=3) tb.pricelists.push({id:gV(0), category:gV(1), items:JSON.parse(gV(2)||'[]'), note:gV(3), isLocked:gV(4)==='Yes'});
+                        }
+                    }
+                    if(tb.materials.length>0 || tb.transactions.length>0) {
+                        db.materials=tb.materials; db.bouquets=tb.bouquets; db.transactions=tb.transactions; db.orders=tb.orders; db.pricelists=tb.pricelists;
+                        saveAndRender(); alert("Data Excel Berhasil Diimpor!"); closeModal('modal-backup');
+                    } else alert("File Excel kosong / tidak sesuai template.");
+                } catch(err) { alert("Gagal Membaca File Excel."); }
+            }; r.readAsText(f); e.target.value = '';
+        }
+        
+        function exportSystemJSON() { 
+            let blob = new Blob([JSON.stringify(db)], { type: "application/json" });
+            let url = URL.createObjectURL(blob);
+            let a = document.createElement('a'); 
+            a.href = url; 
+            a.download = `FlowRiyaaa_Master_${Date.now()}.json`; 
+            a.click(); 
+            URL.revokeObjectURL(url);
+        }
+        
+        function importSystemJSON(e) { 
+            let file = e.target.files[0];
+            if(!file) return;
+            let r = new FileReader(); 
+            r.onload = (ev) => { 
+                try { 
+                    let d = JSON.parse(ev.target.result); 
+                    if(d && typeof d === 'object'){ 
+                        db = { ...db, ...d }; 
+                        if(!db.settings) db.settings = { deadlineNotif: 'on', sellAudio: '', telegramChatId: '', telegramBotToken: '' };
+                        if(typeof db.settings.telegramChatId === 'undefined') db.settings.telegramChatId = '';
+                        if(typeof db.settings.telegramBotToken === 'undefined') db.settings.telegramBotToken = '';
+                        saveAndRender(); 
+                        alert("Sistem Berhasil Dipulihkan!"); 
+                        closeModal('modal-backup'); 
+                    } else throw "err"; 
+                } catch(err){ alert("Gagal, format JSON rusak atau tidak valid."); } 
+            }; 
+            r.readAsText(file); 
+            e.target.value = ''; 
+        }
+
+        window.onload = () => { 
+            renderAll(); 
+            checkDeadlines(); 
+        };
+    </script>
+</body>
+</html>
